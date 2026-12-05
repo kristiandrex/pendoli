@@ -45,7 +45,9 @@ swift test                       # run pairing tests
 ## Release
 
 ```bash
-./scripts/package.sh 0.1.0
+./scripts/release.sh 0.2.0
 ```
 
-Builds `dist/Pendoli.dmg` (ad-hoc signed) and updates `Casks/pendoli.rb`.
+Builds `dist/Pendoli.dmg` (ad-hoc signed), commits the cask update, creates the tag and GitHub release with the DMG, and pushes the cask to `kristiandrex/homebrew-tap`.
+
+To only build without releasing: `./scripts/package.sh 0.2.0`.

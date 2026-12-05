@@ -7,13 +7,14 @@ cask "pendoli" do
   desc "Sync macOS Spaces across displays"
   homepage "https://github.com/kristiandrex/pendoli"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Pendoli.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Pendoli.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Pendoli.app"],
+        must_succeed: false
   end
 
   caveats <<~EOS
